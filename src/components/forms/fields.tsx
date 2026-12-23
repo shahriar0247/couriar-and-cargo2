@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import type { FieldError, FieldValues, Path, UseFormRegister } from "react-hook-form";
 
 const inputBase =
-  "w-full border border-line bg-white px-4 py-3 text-sm text-navy-900 placeholder:text-slate-ink/50 transition-colors focus:border-navy-900 disabled:opacity-50";
+  "w-full border border-line bg-white px-4 py-3 text-sm text-forest-900 placeholder:text-slate-ink/50 transition-colors focus:border-forest-900 disabled:opacity-50";
 
 export const inputClass = inputBase;
 export const selectClass = `${inputBase} appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23101C2E%22 stroke-width=%222%22%3E%3Cpath d=%22m6 9 6 6 6-6%22/%3E%3C/svg%3E')] bg-[position:right_1rem_center] bg-no-repeat pr-10`;
@@ -28,7 +28,7 @@ export function Field({
   return (
     <div className={className}>
       <label className="block">
-        <span className="mb-1.5 flex items-baseline gap-2 text-[0.8125rem] font-semibold text-navy-900">
+        <span className="mb-1.5 flex items-baseline gap-2 text-[0.8125rem] font-semibold text-forest-900">
           {label}
           {required && <span className="text-accent" aria-hidden>*</span>}
           {hint && <span className="font-normal text-slate-ink/70 text-[0.6875rem]">{hint}</span>}

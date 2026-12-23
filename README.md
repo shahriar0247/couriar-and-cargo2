@@ -1,7 +1,7 @@
-# Corridor Cargo — Bangladesh ⇄ Canada shipping site
+# Balaka Express: Bangladesh and Canada shipping site
 
 Marketing + inquiry website for a courier / international cargo company
-operating on the Bangladesh–Canada corridor. Next.js 16 (App Router,
+operating on the Bangladesh–Canada route. Next.js 16 (App Router,
 Turbopack), TypeScript, Tailwind CSS v4, Motion for React, Zod +
 React Hook Form, and an optional FastAPI + SQLite inquiry backend.
 
@@ -14,7 +14,7 @@ React Hook Form, and an optional FastAPI + SQLite inquiry backend.
 | `/services/sea-cargo` | Ocean freight service page |
 | `/services/parcel-courier` | Parcel & express page |
 | `/urgent-shipping` | High-conversion urgent inquiry page (call / WhatsApp / short form) |
-| `/shipping-routes` | Both directions + customs notes + animated corridor map |
+| `/shipping-routes` | Both directions + customs notes + animated route map |
 | `/get-a-quote` | 5-step quote wizard (route → service → shipment → contact → review) |
 | `/how-it-works` | Interactive 6-step timeline |
 | `/about` | Company introduction |
@@ -67,7 +67,7 @@ IP rate limit) → FastAPI (`X-API-Key`, second validation + rate limit)
 ## Notes
 
 - No imagery is hot-linked — all visuals are self-authored SVG in
-  `src/components/visual/` (corridor map, aircraft, ship, parcel art).
+  `src/components/visual/` (logo, route map, item art, owner card).
 - Legal pages are marked templates; have counsel review before launch.
 - No tracking feature exists because none was supplied — don't add a
   fake one.

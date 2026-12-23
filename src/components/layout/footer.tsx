@@ -20,12 +20,12 @@ export function Footer() {
   const wa = whatsappHref();
 
   return (
-    <footer className="bg-navy-950 text-paper">
-      {/* Corridor strip */}
+    <footer className="bg-forest-950 text-paper">
+      {/* Slogan strip */}
       <div className="border-b border-white/10">
         <div className="container-site flex flex-wrap items-center justify-between gap-4 py-6">
-          <p className="font-mono text-[0.6875rem] tracking-[0.22em] uppercase text-paper/60">
-            Dhaka ⇄ Toronto · Air · Sea · Courier
+          <p className="font-display text-xl font-extrabold text-paper">
+            No box is too heavy for love.
           </p>
           <div className="flex flex-wrap gap-3">
             {wa && (
@@ -40,7 +40,7 @@ export function Footer() {
             )}
             <Link
               href="/get-a-quote"
-              className="bg-accent px-4 py-2 text-xs font-semibold text-navy-950 transition-colors hover:bg-paper"
+              className="bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-paper hover:text-forest-950"
             >
               Get a Quote
             </Link>
@@ -50,15 +50,14 @@ export function Footer() {
 
       <div className="container-site grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <Logo light />
+          <Logo light className="h-24" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-paper/60">
-            Parcels, documents and cargo between Bangladesh and Canada — by air,
-            by sea, in both directions.
+            We ship parcels, documents, gifts, electronics and cargo between Canada and Bangladesh. Courier, cargo, tours and travels.
           </p>
         </div>
 
         <nav aria-label="Services">
-          <p className="kicker text-paper/40">Services</p>
+          <p className="kicker text-paper/65">Services</p>
           <ul className="mt-4 space-y-2.5">
             {serviceLinks.map((l) => (
               <li key={l.href}>
@@ -71,7 +70,7 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Company">
-          <p className="kicker text-paper/40">Company</p>
+          <p className="kicker text-paper/65">Company</p>
           <ul className="mt-4 space-y-2.5">
             {navLinks.map((l) => (
               <li key={l.href}>
@@ -84,7 +83,7 @@ export function Footer() {
         </nav>
 
         <div>
-          <p className="kicker text-paper/40">Reach us</p>
+          <p className="kicker text-paper/65">Reach us</p>
           <ul className="mt-4 space-y-3 text-sm text-paper/75">
             {hasPhone && tel && (
               <li>
@@ -94,6 +93,12 @@ export function Footer() {
                 </a>
               </li>
             )}
+            <li>
+              <a href={`tel:${site.dialBangladesh}`} className="flex items-start gap-2.5 transition-colors hover:text-accent">
+                <Phone className="mt-0.5 size-4 shrink-0" aria-hidden />
+                {site.phoneBangladesh} (Dhaka)
+              </a>
+            </li>
             {hasWhatsapp && wa && (
               <li>
                 <a
@@ -103,7 +108,7 @@ export function Footer() {
                   className="flex items-start gap-2.5 transition-colors hover:text-accent"
                 >
                   <MessageIcon />
-                  WhatsApp {site.whatsapp}
+                  WhatsApp {site.phone}
                 </a>
               </li>
             )}
@@ -128,7 +133,7 @@ export function Footer() {
               </li>
             )}
             {!hasPhone && !hasEmail && !hasWhatsapp && (
-              <li className="text-paper/50">
+              <li className="text-paper/65">
                 Contact details are configured in <code className="font-mono text-xs">site.ts</code>.
               </li>
             )}
@@ -138,10 +143,11 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <div className="container-site flex flex-wrap items-center justify-between gap-3 py-5">
-          <p className="text-xs text-paper/40">
+          <p className="text-xs text-paper/65">
             © <Year /> {site.legalName}
           </p>
-          <div className="flex gap-6 text-xs text-paper/50">
+          <div className="flex flex-wrap gap-6 text-xs text-paper/65">
+            <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-paper">Facebook</a>
             <Link href="/legal/privacy" className="hover:text-paper">Privacy</Link>
             <Link href="/legal/terms" className="hover:text-paper">Terms</Link>
             <Link href="/legal/shipping-terms" className="hover:text-paper">Shipping Terms</Link>

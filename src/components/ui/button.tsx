@@ -5,11 +5,11 @@ type Variant = "primary" | "accent" | "outline" | "ghost-light";
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-navy-900 text-paper hover:bg-accent hover:text-navy-950",
+    "bg-forest-900 text-paper hover:bg-accent hover:text-white",
   accent:
-    "bg-accent text-navy-950 hover:bg-navy-900 hover:text-paper",
+    "bg-accent text-white hover:bg-forest-900 hover:text-paper",
   outline:
-    "border border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-paper",
+    "border border-forest-900 text-forest-900 hover:bg-forest-900 hover:text-paper",
   "ghost-light":
     "border border-paper/40 text-paper hover:border-paper hover:bg-paper/10",
 };

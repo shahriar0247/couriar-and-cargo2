@@ -122,7 +122,7 @@ export function QuoteForm() {
     return (
       <SuccessPanel
         title="Inquiry received."
-        body="We've got your shipment details. Expect a reply on your preferred channel — usually the same business day."
+        body="We have your shipment details. We will reply with a price on WhatsApp, phone or email."
       />
     );
   }
@@ -130,7 +130,7 @@ export function QuoteForm() {
     return (
       <div className="border border-line bg-white p-8 text-center lg:p-12">
         <MessageCircle className="mx-auto size-10 text-accent" aria-hidden />
-        <h2 className="font-display mt-5 text-2xl font-medium text-navy-900 sm:text-3xl">
+        <h2 className="font-display mt-5 text-2xl font-extrabold text-forest-900 sm:text-3xl">
           One step left — send it on WhatsApp.
         </h2>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-ink">
@@ -169,7 +169,7 @@ export function QuoteForm() {
                 aria-current={i === step ? "step" : undefined}
                 className={`flex items-center gap-2 font-mono text-[0.625rem] tracking-[0.15em] uppercase transition-colors ${
                   i === step
-                    ? "text-navy-900"
+                    ? "text-forest-900"
                     : i < step
                       ? "text-accent cursor-pointer"
                       : "text-slate-ink/40"
@@ -178,9 +178,9 @@ export function QuoteForm() {
                 <span
                   className={`grid size-6 place-items-center rounded-full text-[0.625rem] ${
                     i === step
-                      ? "bg-navy-900 text-paper"
+                      ? "bg-forest-900 text-paper"
                       : i < step
-                        ? "bg-accent text-navy-950"
+                        ? "bg-accent text-white"
                         : "border border-line text-slate-ink/50"
                   }`}
                 >
@@ -200,7 +200,7 @@ export function QuoteForm() {
         {/* STEP 1 · route */}
         {step === 0 && (
           <fieldset>
-            <legend className="font-display text-xl font-medium text-navy-900">
+            <legend className="font-display text-xl font-extrabold text-forest-900">
               Which way is it going?
             </legend>
             <div className="mt-6 grid grid-cols-2 gap-px border border-line bg-line">
@@ -217,8 +217,8 @@ export function QuoteForm() {
                   onClick={() => setValue("direction", d.value, { shouldValidate: true })}
                   className={`p-5 text-sm font-semibold transition-colors ${
                     values.direction === d.value
-                      ? "bg-navy-900 text-paper"
-                      : "bg-white text-navy-900 hover:bg-paper"
+                      ? "bg-forest-900 text-paper"
+                      : "bg-white text-forest-900 hover:bg-paper"
                   }`}
                 >
                   {d.label}
@@ -237,7 +237,7 @@ export function QuoteForm() {
                   setValue("originCity", getValues("destinationCity"));
                   setValue("destinationCity", o);
                 }}
-                className="mb-1 grid size-11 place-items-center justify-self-center border border-line text-slate-ink transition-colors hover:border-navy-900 hover:text-navy-900"
+                className="mb-1 grid size-11 place-items-center justify-self-center border border-line text-slate-ink transition-colors hover:border-forest-900 hover:text-forest-900"
               >
                 <ArrowLeftRight className="size-4" aria-hidden />
               </button>
@@ -251,7 +251,7 @@ export function QuoteForm() {
         {/* STEP 2 · service */}
         {step === 1 && (
           <fieldset>
-            <legend className="font-display text-xl font-medium text-navy-900">
+            <legend className="font-display text-xl font-extrabold text-forest-900">
               Which service fits?
             </legend>
             <p className="mt-2 text-sm text-slate-ink">
@@ -266,8 +266,8 @@ export function QuoteForm() {
                   onClick={() => setValue("service", s.value, { shouldValidate: true })}
                   className={`flex items-start gap-4 p-5 text-left transition-colors ${
                     values.service === s.value
-                      ? "bg-navy-900 text-paper"
-                      : "bg-white text-navy-900 hover:bg-paper"
+                      ? "bg-forest-900 text-paper"
+                      : "bg-white text-forest-900 hover:bg-paper"
                   }`}
                 >
                   <s.icon
@@ -289,7 +289,7 @@ export function QuoteForm() {
         {/* STEP 3 · shipment */}
         {step === 2 && (
           <fieldset className="space-y-5">
-            <legend className="font-display text-xl font-medium text-navy-900">
+            <legend className="font-display text-xl font-extrabold text-forest-900">
               What are you sending?
             </legend>
             <div className="grid gap-5 sm:grid-cols-2">
@@ -346,7 +346,7 @@ export function QuoteForm() {
         {/* STEP 4 · contact */}
         {step === 3 && (
           <fieldset className="space-y-5">
-            <legend className="font-display text-xl font-medium text-navy-900">
+            <legend className="font-display text-xl font-extrabold text-forest-900">
               Where do we reply?
             </legend>
             <div className="grid gap-5 sm:grid-cols-2">
@@ -386,7 +386,7 @@ export function QuoteForm() {
         {/* STEP 5 · review */}
         {step === 4 && (
           <div>
-            <h2 className="font-display text-xl font-medium text-navy-900">Check it, then send it.</h2>
+            <h2 className="font-display text-xl font-extrabold text-forest-900">Check it, then send it.</h2>
             <dl className="mt-6 divide-y divide-line border-y border-line text-sm">
               {[
                 ["Route", `${values.originCity} → ${values.destinationCity}`],
@@ -400,7 +400,7 @@ export function QuoteForm() {
               ].map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[8rem_1fr] gap-4 py-3">
                   <dt className="font-mono text-[0.625rem] uppercase tracking-[0.15em] text-slate-ink">{k}</dt>
-                  <dd className="text-navy-900">{v}</dd>
+                  <dd className="text-forest-900">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -422,7 +422,7 @@ export function QuoteForm() {
             type="button"
             onClick={() => setStep((s) => Math.max(0, s - 1))}
             disabled={step === 0}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-ink transition-colors enabled:hover:text-navy-900 disabled:opacity-0"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-ink transition-colors enabled:hover:text-forest-900 disabled:opacity-0"
           >
             <ArrowLeft className="size-4" aria-hidden /> Back
           </button>
@@ -430,7 +430,7 @@ export function QuoteForm() {
             <button
               type="button"
               onClick={next}
-              className="inline-flex items-center gap-2 bg-navy-900 px-7 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-navy-950"
+              className="inline-flex items-center gap-2 bg-forest-900 px-7 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-white"
             >
               Continue <ArrowRight className="size-4" aria-hidden />
             </button>
@@ -438,7 +438,7 @@ export function QuoteForm() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-sm font-semibold text-navy-950 transition-colors hover:bg-navy-900 hover:text-paper disabled:opacity-60"
+              className="inline-flex items-center gap-2 bg-accent px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-forest-900 hover:text-paper disabled:opacity-60"
             >
               {status === "sending" ? (
                 <>
@@ -459,7 +459,7 @@ function SuccessPanel({ title, body }: { title: string; body: string }) {
   return (
     <div className="border border-line bg-white p-8 text-center lg:p-12">
       <CheckCircle2 className="mx-auto size-10 text-accent" aria-hidden />
-      <h2 className="font-display mt-5 text-2xl font-medium text-navy-900 sm:text-3xl">{title}</h2>
+      <h2 className="font-display mt-5 text-2xl font-extrabold text-forest-900 sm:text-3xl">{title}</h2>
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-ink">{body}</p>
     </div>
   );

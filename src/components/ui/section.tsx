@@ -25,8 +25,8 @@ export function SectionHeading({
         </p>
       )}
       <h2
-        className={`font-display mt-4 text-balance text-3xl font-medium leading-[1.08] sm:text-4xl lg:text-[2.75rem] ${
-          light ? "text-paper" : "text-navy-900"
+        className={`font-display mt-4 text-balance text-3xl font-extrabold leading-[1.08] sm:text-4xl lg:text-[2.75rem] ${
+          light ? "text-paper" : "text-forest-900"
         }`}
       >
         {title}

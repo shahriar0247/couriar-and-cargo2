@@ -21,7 +21,7 @@ export function Accordion({ items, light = false }: { items: AccordionItem[]; li
               onClick={() => setOpen(isOpen ? null : i)}
               aria-expanded={isOpen}
               className={`flex w-full items-center justify-between gap-6 py-5 text-left transition-colors ${
-                light ? "text-paper hover:text-accent" : "text-navy-900 hover:text-accent"
+                light ? "text-paper hover:text-accent" : "text-forest-900 hover:text-accent"
               }`}
             >
               <span className="text-[0.9375rem] font-medium sm:text-base">{item.question}</span>

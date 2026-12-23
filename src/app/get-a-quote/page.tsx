@@ -24,12 +24,11 @@ export default function GetAQuote() {
           {/* Sidebar */}
           <aside>
             <p className="kicker text-accent">Request a quote</p>
-            <h1 className="font-display mt-4 text-balance text-4xl font-medium leading-[1.05] text-navy-900 sm:text-5xl">
+            <h1 className="font-display mt-4 text-balance text-4xl font-extrabold leading-[1.05] text-forest-900 sm:text-5xl">
               Tell us what you&apos;re sending.
             </h1>
             <p className="mt-5 max-w-md text-pretty leading-relaxed text-slate-ink">
-              Five short steps. Real route, real shipment details — that&apos;s
-              what it takes to give you a real price instead of a guess.
+              Fill in five short steps. We reply with a price on WhatsApp, phone or email.
             </p>
 
             <div className="mt-10 space-y-px border border-line bg-line">
@@ -42,7 +41,7 @@ export default function GetAQuote() {
                   <span className="font-mono text-xs tracking-widest text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="text-sm text-navy-900">{s}</p>
+                  <p className="text-sm text-forest-900">{s}</p>
                 </div>
               ))}
             </div>
@@ -51,12 +50,12 @@ export default function GetAQuote() {
               <p className="kicker text-slate-ink">Prefer to talk?</p>
               <div className="mt-4 space-y-2.5">
                 {tel && (
-                  <a href={tel} className="flex items-center gap-3 text-sm font-semibold text-navy-900 hover:text-accent">
+                  <a href={tel} className="flex items-center gap-3 text-sm font-semibold text-forest-900 hover:text-accent">
                     <Phone className="size-4 text-accent" aria-hidden /> {site.phone}
                   </a>
                 )}
                 {wa && (
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm font-semibold text-navy-900 hover:text-accent">
+                  <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm font-semibold text-forest-900 hover:text-accent">
                     <MessageCircle className="size-4 text-accent" aria-hidden /> WhatsApp us
                   </a>
                 )}

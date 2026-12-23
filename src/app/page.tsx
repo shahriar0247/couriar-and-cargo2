@@ -1,393 +1,338 @@
+import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowLeftRight,
-  Boxes,
-  FileText,
-  Home as HomeIcon,
-  MessageCircle,
-  Package,
-  Phone,
-  Plane,
-  Ship,
-  Zap,
-} from "lucide-react";
+import { ArrowRight, Check, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
 import { site, telLink, whatsappHref } from "@/config/site";
 import { RouteMap } from "@/components/visual/route-map";
-import {
-  ParcelIllustration,
-  PlaneIllustration,
-  ShipIllustration,
-} from "@/components/visual/illustrations";
+import { ItemArt, type ItemArtName } from "@/components/visual/item-art";
 import { QuickQuote } from "@/components/forms/quick-quote";
-import { SectionHeading } from "@/components/ui/section";
+import { ContactForm } from "@/components/forms/contact-form";
+import { OwnerCard } from "@/components/visual/owner-card";
 import { Accordion } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { faqs } from "@/lib/data/faqs";
 
-export const metadata = buildMetadata({
-  title: "Cargo & Courier Between Bangladesh and Canada",
-  description:
-    "Send parcels, documents and cargo between Bangladesh and Canada by air or sea — in both directions, with assistance for urgent shipments. Get a quote today.",
-  path: "/",
-});
+export const metadata = {
+  ...buildMetadata({
+    title: "Balaka Express: Shipping Between Bangladesh & Canada",
+    description:
+      "We ship parcels, documents, gifts, electronics and cargo between Toronto and Dhaka, by air and by sea. Call or WhatsApp Balaka Express at 416-474-1613.",
+    path: "/",
+  }),
+  title: { absolute: "Balaka Express: Shipping Between Bangladesh & Canada" },
+};
 
 const homeFaqs = faqs.filter((f) =>
-  ["Do you ship both ways between Bangladesh and Canada?",
-    "How long does shipping take?",
-    "I need something shipped urgently — what should I do?",
+  [
+    "Do you ship both ways between Bangladesh and Canada?",
     "How much does shipping cost?",
+    "How long does shipping take?",
+    "What can't I ship?",
+    "Do you ship to other countries?",
   ].includes(f.question),
 );
 
+const MARQUEE = ["Parcels", "Documents", "Gifts", "Mobiles", "Laptops", "Watches", "Cosmetics", "Clothes", "Bags", "Books", "Commercial samples", "Air cargo", "Sea cargo"];
+
+const ITEMS: { art: ItemArtName; title: string; body: string }[] = [
+  { art: "documents", title: "We ship documents", body: "Passports, certificates, contracts, legal and school papers." },
+  { art: "electronics", title: "We ship electronics", body: "Mobiles, laptops, tablets and other devices." },
+  { art: "clothes", title: "We ship clothes and bags", body: "Everyday clothes, wedding clothes, bags and shoes." },
+  { art: "watches", title: "We ship watches and cosmetics", body: "Watches, perfume, cosmetics and other small gifts." },
+  { art: "books", title: "We ship books", body: "School books, novels, religious books and printed material." },
+  { art: "samples", title: "We ship commercial samples", body: "Product samples and stock for your business." },
+];
+
+const HELP = [
+  ["We tell you the price first", "Tell us the item and the weight. We give you the price per kg before you send."],
+  ["We tell you air or sea", "Air is faster. Sea costs less for heavy cargo. We tell you which one to use."],
+  ["We tell you how to pack", "We explain which box to use and how to protect fragile items."],
+  ["We help with customs papers", "We help you list the contents, the value, the sender and the receiver."],
+  ["We answer in Toronto and Dhaka", "You can call our office in Canada or our office in Bangladesh."],
+  ["We help you book your trip", "We also do tours and travels, with a free consultation."],
+];
+
+const COUNTRIES = [
+  ["india", "India"], ["pakistan", "Pakistan"], ["nepal", "Nepal"], ["sri-lanka", "Sri Lanka"], ["philippines", "Philippines"], ["vietnam", "Vietnam"],
+  ["saudi-arabia", "Saudi Arabia"], ["uae", "UAE"], ["qatar", "Qatar"], ["ethiopia", "Ethiopia"], ["eritrea", "Eritrea"], ["uganda", "Uganda"],
+];
+
+const STEPS = [
+  ["Contact us", "Call, WhatsApp or fill in the quote form."],
+  ["Get your price", "We tell you the price and the next shipment date."],
+  ["Bring your box", "Drop it off at 60 Danforth Road or our Dhaka office."],
+  ["We ship it", "We send it and tell you when it is ready at the other end."],
+];
+
+const h2 = "font-display text-balance text-4xl font-extrabold leading-[1.03] sm:text-5xl lg:text-6xl";
+
+function PhotoCard({ src, alt, title, body, href, className = "", position = "object-center" }: { src: string; alt: string; title: string; body: string; href: string; className?: string; position?: string }) {
+  return (
+    <Link href={href} className={`group flex h-full flex-col overflow-hidden bg-white ${className}`}>
+      <span className="relative block min-h-56 flex-1 overflow-hidden">
+        <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className={`object-cover transition-transform duration-700 ease-out-expo group-hover:scale-105 ${position}`} />
+      </span>
+      <span className="flex items-end justify-between gap-4 p-6">
+        <span>
+          <span className="font-display block text-2xl font-extrabold text-forest-900">{title}</span>
+          <span className="mt-1.5 block text-slate-ink">{body}</span>
+        </span>
+        <ArrowRight className="mb-1 size-6 shrink-0 text-accent transition-transform duration-300 group-hover:translate-x-1.5" aria-hidden />
+      </span>
+    </Link>
+  );
+}
+
 export default function Home() {
   const tel = telLink();
-  const wa = whatsappHref("Hi — I need help with an urgent shipment.");
+  const wa = whatsappHref("Hi Balaka Express, I want to ship something.");
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(homeFaqs)) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(homeFaqs)) }} />
 
-      {/* ============ 1 · HERO ============ */}
-      <section className="relative overflow-hidden bg-navy-950 pt-16 md:pt-[4.5rem]">
-        <div className="bg-grid-light pointer-events-none absolute inset-0" aria-hidden />
-        <div className="container-site relative grid gap-10 pb-16 pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pb-24 lg:pt-20">
-          <div>
-            <Reveal>
-              <p className="kicker text-paper/50">
-                <span className="text-accent">●</span> Bangladesh ⇄ Canada corridor
-              </p>
-              <h1 className="font-display mt-5 text-balance text-4xl font-medium leading-[1.04] text-paper sm:text-5xl lg:text-[4rem]">
-                Cargo &amp; courier between Bangladesh&nbsp;and Canada.
-              </h1>
-              <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-paper/65 sm:text-lg">
-                Send parcels, documents and cargo by air or sea. Shipping in both
-                directions — with real help for urgent shipments.
-              </p>
+      {/* HERO */}
+      <section className="overflow-hidden bg-white pt-18 md:pt-20">
+        <div className="container-site grid items-center gap-10 pb-12 pt-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6 lg:pb-16 lg:pt-14">
+          <div className="relative z-10">
+            <h1 className="font-display text-[2.6rem] font-extrabold leading-[0.98] text-forest-800 sm:text-6xl xl:text-[4.9rem]">
+              Shipping Between Bangladesh &amp;&nbsp;Canada. <span className="text-accent">Made&nbsp;Simple.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-ink sm:text-xl">
+              We ship parcels, documents, gifts, electronics and cargo from Toronto to Dhaka and from Dhaka to Toronto.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="/get-a-quote" variant="accent">Get a shipping price</ButtonLink>
+              {tel && (
+                <a href={tel} className="inline-flex items-center gap-2 border-2 border-forest-800 px-6 py-3.5 text-sm font-semibold text-forest-800 transition-colors hover:bg-forest-800 hover:text-white">
+                  <Phone className="size-4" aria-hidden /> Call {site.phone}
+                </a>
+              )}
+            </div>
+            <p lang="bn" className="mt-8 text-lg text-forest-800" style={{ fontFamily: "var(--font-bengali)" }}>
+              কানাডা টু বাংলাদেশ, বাংলাদেশ টু কানাডা
+            </p>
+          </div>
+
+          <div className="relative">
+            <div className="speed-frame aspect-[5/4] lg:aspect-[1/1.02]">
+              <Image src="/images/plane-toronto.webp" alt="Balaka Express cargo plane flying over Toronto" width={480} height={400} preload sizes="(min-width: 1024px) 45vw, 100vw" className="hero-photo h-full w-full object-cover object-[42%_50%]" />
+            </div>
+            <div className="absolute -bottom-5 left-0 bg-forest-800 px-6 py-4 text-white sm:left-4">
+              <p className="font-display text-3xl font-extrabold leading-none">{site.rate} per kg</p>
+              <p className="mt-1.5 text-sm text-white/85">General cargo, Toronto to Dhaka*</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-forest-950 text-paper" aria-label="Get a price">
+        <div className="container-site py-8"><QuickQuote /></div>
+      </section>
+
+      <div className="marquee-wrap overflow-hidden bg-accent py-4 text-white" aria-hidden>
+        <div className="marquee flex w-max">
+          {[0, 1].map((n) => (
+            <div key={n} className="flex shrink-0">
+              {MARQUEE.map((m) => (
+                <span key={m} className="font-display flex items-center text-xl font-extrabold">
+                  <span className="px-6">{m}</span><span className="h-4 w-1 -skew-x-[22deg] bg-white/50" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* WHAT WE SHIP */}
+      <section id="services" className="scroll-mt-20 bg-paper">
+        <div className="container-site py-20 lg:py-28">
+          <Reveal className="flex flex-wrap items-end justify-between gap-6">
+            <h2 className={`${h2} max-w-3xl text-forest-900`}>This is what we ship.</h2>
+            <p className="max-w-sm text-lg text-slate-ink">If your item is not here, call us. We will tell you if we can send it.</p>
+          </Reveal>
+
+          <div className="mt-12 grid gap-4 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <PhotoCard src="/images/boxes-globe.webp" alt="Balaka Express boxes stacked beside a globe" title="We ship parcels" body="One box or many boxes, to family, friends or customers." href="/services/parcel-courier" position="object-right" className="lg:min-h-[26rem]" />
             </Reveal>
-
-            <Reveal delay={0.15} className="mt-8 flex flex-wrap items-center gap-3">
-              <ButtonLink href="/get-a-quote" variant="accent">
-                Get a Quote
-              </ButtonLink>
-              <ButtonLink href="#services" variant="ghost-light">
-                Explore Services
-              </ButtonLink>
-            </Reveal>
-
-            <Reveal delay={0.25} className="mt-10">
-              <RouteMap className="hidden w-full max-w-2xl lg:block" />
+            <Reveal className="lg:col-span-5" delay={0.08}>
+              <PhotoCard src="/images/gifts.webp" alt="Gift boxes tied with ribbon" title="We ship gifts" body="Eid, wedding and birthday gifts, sent to their door or ready for pickup." href="/services/parcel-courier" position="object-right" className="lg:min-h-[26rem]" />
             </Reveal>
           </div>
 
-          <Reveal delay={0.2} className="lg:pt-2">
-            <QuickQuote />
-            <div className="mt-4 flex items-center gap-4 border border-white/10 bg-white/[0.03] px-5 py-4">
-              <Zap className="size-5 shrink-0 text-accent" aria-hidden />
-              <p className="text-sm leading-snug text-paper/70">
-                In a hurry?{" "}
-                <Link href="/urgent-shipping" className="font-semibold text-paper underline decoration-accent decoration-2 underline-offset-4 hover:text-accent">
-                  Tell us your deadline
-                </Link>{" "}
-                — we&apos;ll discuss the fastest workable options.
-              </p>
+          <RevealGroup className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ITEMS.map((it) => (
+              <RevealItem key={it.title} className="h-full">
+                <Link href="/get-a-quote?service=parcel" className="group flex h-full items-center gap-5 bg-white p-5 pr-6 transition-shadow duration-300 hover:shadow-[0_18px_40px_-24px_rgb(6_43_19/0.5)]">
+                  <ItemArt name={it.art} className="size-28 shrink-0 sm:size-32" />
+                  <span>
+                    <span className="font-display block text-xl font-extrabold leading-tight text-forest-900">{it.title}</span>
+                    <span className="mt-2 block text-sm leading-relaxed text-slate-ink">{it.body}</span>
+                  </span>
+                </Link>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+
+          <div className="mt-4 grid gap-4 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <PhotoCard src="/images/truck.webp" alt="Balaka Express delivery truck" title="We ship air cargo" body="Personal and business cargo, charged per kilogram." href="/services/air-cargo" className="lg:min-h-[26rem]" />
+            </Reveal>
+            <Reveal className="lg:col-span-7" delay={0.08}>
+              <PhotoCard src="/images/ship.webp" alt="Container ship loaded with cargo" title="We ship sea cargo" body="Furniture, household goods and heavy commercial cargo." href="/services/sea-cargo" className="lg:min-h-[26rem]" />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ROUTE + OFFICES */}
+      <section className="overflow-hidden bg-forest-800 text-white">
+        <div className="container-site py-20 lg:py-28">
+          <Reveal><h2 className={`${h2} mx-auto max-w-4xl text-center`}>We ship from Canada to Bangladesh and from Bangladesh to Canada.</h2></Reveal>
+          <RouteMap className="mx-auto mt-10 w-full max-w-5xl" />
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {[
+              { t: "Canada office", a: site.offices.canada, p: site.phone, h: tel ?? "" },
+              { t: "Bangladesh office", a: site.offices.bangladesh, p: site.phoneBangladesh, h: `tel:${site.dialBangladesh}` },
+            ].map((o) => (
+              <Reveal key={o.t} className="bg-forest-950 p-7 sm:p-8">
+                <h3 className="font-display text-2xl font-extrabold">{o.t}</h3>
+                <p className="mt-3 whitespace-pre-line leading-relaxed text-white/80">{o.a}</p>
+                <a href={o.h} className="mt-5 inline-flex items-center gap-2.5 text-xl font-bold hover:underline"><Phone className="size-5" aria-hidden /> {o.p}</a>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* HOW WE HELP */}
+      <section className="bg-white">
+        <div className="container-site grid gap-12 py-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-28">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Reveal>
+              <h2 className={`${h2} text-forest-900`}>We help you with every step.</h2>
+              <Image src="/images/family.webp" alt="A family opening a parcel together" width={430} height={250} sizes="(min-width: 1024px) 40vw, 100vw" className="mt-8 aspect-[43/25] w-full object-cover" />
+            </Reveal>
+          </div>
+          <RevealGroup className="divide-y-2 divide-line border-y-2 border-line">
+            {HELP.map(([t, b]) => (
+              <RevealItem key={t} className="flex gap-5 py-6">
+                <span className="mt-0.5 grid size-9 shrink-0 -skew-x-[12deg] place-items-center bg-accent text-white"><Check className="size-5 skew-x-[12deg]" strokeWidth={3} aria-hidden /></span>
+                <span>
+                  <h3 className="font-display text-2xl font-extrabold text-forest-900">{t}</h3>
+                  <p className="mt-1.5 text-lg leading-relaxed text-slate-ink">{b}</p>
+                </span>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </div>
+      </section>
+
+      {/* PRICE */}
+      <section className="relative isolate overflow-hidden bg-forest-950 text-white">
+        <Image src="/images/road-to-toronto.webp" alt="Painting of a traveller on the road from a Bangladeshi village to Toronto" fill sizes="100vw" className="-z-10 object-cover object-[70%_60%]" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-forest-950 via-forest-950/85 to-forest-950/10" aria-hidden />
+        <div className="container-site py-24 lg:py-36">
+          <Reveal className="max-w-xl">
+            <h2 className={h2}>Toronto to Dhaka: {site.rate} per kg.</h2>
+            <p className="mt-6 text-lg leading-relaxed text-white/85">*Our last posted rate for general cargo. Call or WhatsApp us for today&apos;s rate and the next shipment date.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {wa && <ButtonLink href={wa} variant="accent" external><MessageCircle className="size-4" aria-hidden /> Ask for today&apos;s rate</ButtonLink>}
+              {tel && <ButtonLink href={tel} variant="ghost-light"><Phone className="size-4" aria-hidden /> {site.phone}</ButtonLink>}
             </div>
           </Reveal>
         </div>
+      </section>
 
-        {/* corridor ticker */}
-        <div className="border-t border-white/10">
-          <div className="container-site flex flex-wrap gap-x-10 gap-y-2 py-4 font-mono text-[0.6875rem] tracking-[0.18em] text-paper/40 uppercase">
-            <span>DAC → YYZ</span><span>YYZ → DAC</span><span>Air freight</span><span>Sea freight</span><span>Parcels &amp; docs</span><span>Urgent inquiries</span>
-          </div>
+      {/* STEPS */}
+      <section className="bg-paper">
+        <div className="container-site py-20 lg:py-28">
+          <Reveal><h2 className={`${h2} text-forest-900`}>How to ship with us.</h2></Reveal>
+          <RevealGroup className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map(([t, b], i) => (
+              <RevealItem key={t}>
+                <span className="font-display block text-7xl font-extrabold leading-none text-accent">{i + 1}</span>
+                <h3 className="font-display mt-5 border-t-4 border-forest-800 pt-4 text-2xl font-extrabold text-forest-900">{t}</h3>
+                <p className="mt-2 leading-relaxed text-slate-ink">{b}</p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
         </div>
       </section>
 
-      {/* ============ 2 · SERVICES ============ */}
-      <section id="services" className="container-site py-20 lg:py-28">
-        <SectionHeading
-          index="01"
-          kicker="What we move"
-          title="Three ways to ship between the two countries."
-          intro="Every shipment is different — tell us what you're sending and we'll help you pick the right service. No fixed prices online because honest pricing needs real details."
-        />
-        <RevealGroup className="mt-14 grid gap-px border border-line bg-line md:grid-cols-3">
-          {[
-            {
-              icon: Plane,
-              art: <PlaneIllustration className="w-full" />,
-              title: "Air Cargo",
-              body: "For time-sensitive freight and larger consignments that can't wait for the sea lane. Personal and commercial shipments.",
-              href: "/services/air-cargo",
-              cta: "Air cargo details",
-              tag: "FASTEST",
-            },
-            {
-              icon: Ship,
-              art: <ShipIllustration className="w-full" />,
-              title: "Sea Cargo",
-              body: "The economical choice for bigger loads — household goods, commercial inventory and bulk cargo between the two coasts.",
-              href: "/services/sea-cargo",
-              cta: "Sea cargo details",
-              tag: "BEST VALUE",
-            },
-            {
-              icon: Package,
-              art: <ParcelIllustration className="w-full" />,
-              title: "Parcel & Express",
-              body: "Documents, personal parcels and smaller packages — courier service with the human touch, in both directions.",
-              href: "/services/parcel-courier",
-              cta: "Parcel details",
-              tag: "EVERYDAY",
-            },
-          ].map((s) => (
-            <RevealItem key={s.title}>
-              <article className="group flex h-full flex-col bg-paper p-7 lg:p-9">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[0.625rem] tracking-[0.2em] text-slate-ink/70">{s.tag}</span>
-                  <s.icon className="size-5 text-navy-900 transition-colors group-hover:text-accent" aria-hidden />
-                </div>
-                <div className="mt-6 border border-line bg-white p-4 transition-colors group-hover:border-navy-900/20">
-                  {s.art}
-                </div>
-                <h3 className="font-display mt-7 text-2xl font-medium text-navy-900">{s.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-ink">{s.body}</p>
-                <Link
-                  href={s.href}
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-900 transition-colors hover:text-accent"
-                >
-                  {s.cta}
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
-                </Link>
-              </article>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </section>
-
-      {/* ============ 3 · URGENT BAND ============ */}
-      <section className="relative overflow-hidden bg-navy-900">
-        <div className="bg-grid-light pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-        <div className="container-site relative grid items-center gap-10 py-16 lg:grid-cols-[1.2fr_0.8fr] lg:py-20">
-          <div>
-            <p className="kicker text-accent">Urgent shipments</p>
-            <h2 className="font-display mt-4 text-balance text-3xl font-medium leading-tight text-paper sm:text-4xl">
-              On a deadline? Talk to a person, not a portal.
-            </h2>
-            <p className="mt-4 max-w-lg text-pretty leading-relaxed text-paper/65">
-              Call or message us with what you&apos;re sending and when it needs to
-              arrive. We&apos;ll tell you honestly what&apos;s possible — no false
-              promises, no fake countdown timers.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3">
-            {tel && (
-              <a
-                href={tel}
-                className="flex items-center justify-center gap-3 bg-accent px-6 py-4 text-sm font-semibold text-navy-950 transition-colors hover:bg-paper"
-              >
-                <Phone className="size-4" aria-hidden /> Call {site.phone}
-              </a>
-            )}
-            {wa && (
-              <a
-                href={wa}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-3 border border-paper/30 px-6 py-4 text-sm font-semibold text-paper transition-colors hover:border-paper hover:bg-paper/10"
-              >
-                <MessageCircle className="size-4" aria-hidden /> WhatsApp us now
-              </a>
-            )}
-            <ButtonLink href="/urgent-shipping" variant="ghost-light" className="justify-center">
-              Urgent shipping form <ArrowRight className="size-4" aria-hidden />
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
-
-      {/* ============ 4 · ROUTE VISUALIZATION ============ */}
-      <section className="border-b border-line bg-paper-warm/60">
-        <div className="container-site grid items-center gap-12 py-20 lg:grid-cols-2 lg:py-28">
-          <div>
-            <SectionHeading
-              index="02"
-              kicker="The corridor"
-              title="One route, both directions, three services."
-              intro="Everything we do runs on the Bangladesh–Canada corridor. Dhaka to Toronto is the spine — with air freight for speed, sea freight for volume and courier for the everyday."
-            />
-            <RevealGroup className="mt-10 space-y-4">
-              {[
-                { icon: ArrowLeftRight, title: "Both directions", body: "Outbound from Dhaka or inbound from Toronto — the same corridor, run in reverse." },
-                { icon: Plane, title: "Air for urgency", body: "When the calendar matters more than the budget." },
-                { icon: Ship, title: "Sea for volume", body: "When the load is heavy and the timeline is kind." },
-              ].map((r) => (
-                <RevealItem key={r.title} className="flex gap-4 border border-line bg-paper p-5">
-                  <r.icon className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
-                  <div>
-                    <p className="text-sm font-semibold text-navy-900">{r.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-slate-ink">{r.body}</p>
-                  </div>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-            <Reveal delay={0.2} className="mt-8">
-              <ButtonLink href="/shipping-routes" variant="outline">
-                Explore the routes <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
-            </Reveal>
-          </div>
-          <Reveal className="border border-line bg-navy-950 p-6 lg:p-8">
-            <RouteMap className="w-full" />
+      {/* OUR OFFICE */}
+      <section className="bg-white">
+        <div className="container-site grid items-center gap-12 py-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16 lg:py-28">
+          <Reveal className="relative pb-16 pr-10 sm:pr-24">
+            <Image src="/images/office-windows.webp" alt="Balaka Express office windows on Danforth Road" width={1500} height={1125} sizes="(min-width: 1024px) 55vw, 100vw" className="w-full" />
+            <Image src="/images/office-door.webp" alt="Balaka Express office door with the sign No box is too heavy for love" width={1100} height={1467} sizes="(min-width: 1024px) 22vw, 45vw" className="absolute bottom-0 right-0 w-[42%] border-8 border-white" />
+          </Reveal>
+          <Reveal delay={0.1}>
+            <h2 className={`${h2} text-forest-900`}>Bring your box to our office.</h2>
+            <p className="mt-6 flex items-start gap-3 text-lg text-slate-ink"><MapPin className="mt-1 size-5 shrink-0 text-accent" aria-hidden /><span className="whitespace-pre-line">{site.offices.canada}</span></p>
+            <p className="mt-4 text-lg leading-relaxed text-slate-ink">We weigh it, give you the price and book it on the next shipment. Call before you come.</p>
+            <ButtonLink href={site.mapsUrl} external className="mt-8">Get directions <ArrowRight className="size-4" aria-hidden /></ButtonLink>
           </Reveal>
         </div>
       </section>
 
-      {/* ============ 5 · WHY US ============ */}
-      <section className="container-site py-20 lg:py-28">
-        <SectionHeading
-          index="03"
-          kicker="Why choose us"
-          title="A corridor specialist, not a call centre."
-        />
-        <RevealGroup className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              n: "A", title: "Route focus",
-              body: "We work one corridor. That means practical knowledge of the airports, ports, paperwork and pitfalls between Bangladesh and Canada.",
-            },
-            {
-              n: "B", title: "Human replies",
-              body: "WhatsApp, phone or email — you reach a person who knows shipping, not a chatbot with a script.",
-            },
-            {
-              n: "C", title: "Honest quotes",
-              body: "No teaser rates that balloon later. We quote on real weights, real dimensions and real routes.",
-            },
-            {
-              n: "D", title: "Both ends covered",
-              body: "Whether your shipment leaves Dhaka or Toronto, you're dealing with a team that understands both ends.",
-            },
-          ].map((c) => (
-            <RevealItem key={c.title} className="bg-paper p-7">
-              <span className="font-display text-3xl text-accent">{c.n}</span>
-              <h3 className="mt-5 text-base font-semibold text-navy-900">{c.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-ink">{c.body}</p>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-      </section>
+      {/* OWNER */}
+      <OwnerCard />
 
-      {/* ============ 6 · PROCESS PREVIEW ============ */}
-      <section className="border-y border-line bg-white">
-        <div className="container-site py-20 lg:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              index="04"
-              kicker="How it works"
-              title="Six steps, zero mystery."
-              className="!max-w-xl"
-            />
-            <ButtonLink href="/how-it-works" variant="outline" className="mb-1">
-              Full process <ArrowRight className="size-4" aria-hidden />
-            </ButtonLink>
-          </div>
-          <ol className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              ["01", "Request a quote", "Tell us the route, the shipment and the timeline."],
-              ["02", "Confirm details", "We discuss options and agree the arrangement together."],
-              ["03", "Hand it over", "Prepare the shipment and hand it over as agreed."],
-              ["04", "Documents & processing", "We complete the paperwork side with you."],
-              ["05", "Ship", "Your cargo travels the corridor to the destination country."],
-              ["06", "Deliver or collect", "Final delivery or collection per the confirmed service."],
-            ].map(([n, t, b]) => (
-              <li key={n} className="border-t-2 border-navy-900 pt-5">
-                <span className="font-mono text-xs tracking-[0.2em] text-accent">{n}</span>
-                <h3 className="mt-2 text-base font-semibold text-navy-900">{t}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-ink">{b}</p>
-              </li>
+      {/* OTHER COUNTRIES */}
+      <section className="bg-paper">
+        <div className="container-site py-20 lg:py-28">
+          <Reveal>
+            <h2 className={`${h2} max-w-4xl text-forest-900`}>We also ship from Toronto to these countries.</h2>
+            <p className="mt-5 max-w-2xl text-lg text-slate-ink">Airport-to-airport or terminal pickup for these countries.</p>
+          </Reveal>
+          <RevealGroup className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {COUNTRIES.map(([f, n]) => (
+              <RevealItem key={f} className="flex items-center gap-3 bg-white p-3.5">
+                <Image src={`/images/flags/${f}.webp`} alt="" width={48} height={29} className="h-7 w-11 shrink-0 object-cover outline outline-forest-950/10" />
+                <span className="text-sm font-bold text-forest-900">{n}</span>
+              </RevealItem>
             ))}
-          </ol>
+          </RevealGroup>
         </div>
       </section>
 
-      {/* ============ 7 · SHIPMENT CATEGORIES ============ */}
-      <section className="container-site py-20 lg:py-24">
-        <SectionHeading
-          index="05"
-          kicker="What people send"
-          title="From a single envelope to a full household."
-        />
-        <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { icon: FileText, label: "Documents", note: "Certificates, papers, contracts" },
-            { icon: Package, label: "Personal parcels", note: "Gifts, clothing, care packages" },
-            { icon: Boxes, label: "Commercial goods", note: "Inventory, samples, product lines" },
-            { icon: HomeIcon, label: "Household goods", note: "Moves, relocations, personal effects" },
-          ].map((c) => (
-            <Link
-              key={c.label}
-              href="/get-a-quote"
-              className="group bg-paper p-7 transition-colors hover:bg-navy-950"
-            >
-              <c.icon className="size-6 text-navy-900 transition-colors group-hover:text-accent" aria-hidden />
-              <p className="mt-5 font-display text-xl font-medium text-navy-900 transition-colors group-hover:text-paper">
-                {c.label}
-              </p>
-              <p className="mt-1.5 text-sm text-slate-ink transition-colors group-hover:text-paper/60">
-                {c.note}
-              </p>
-              <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-[0.625rem] tracking-[0.2em] text-slate-ink/60 transition-colors group-hover:text-accent">
-                GET A QUOTE <ArrowRight className="size-3" aria-hidden />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* ============ 8 · FAQ PREVIEW ============ */}
-      <section className="border-t border-line bg-paper-warm/60">
+      {/* FAQ */}
+      <section className="bg-white">
         <div className="container-site grid gap-12 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:py-28">
-          <div>
-            <SectionHeading
-              index="06"
-              kicker="Common questions"
-              title="Straight answers before you ship."
-            />
-            <ButtonLink href="/faq" variant="outline" className="mt-8">
-              All questions <ArrowRight className="size-4" aria-hidden />
-            </ButtonLink>
-          </div>
+          <Reveal>
+            <h2 className={`${h2} text-forest-900`}>Common questions.</h2>
+            <ButtonLink href="/faq" variant="outline" className="mt-8">All questions <ArrowRight className="size-4" aria-hidden /></ButtonLink>
+          </Reveal>
           <Accordion items={homeFaqs} />
         </div>
       </section>
 
-      {/* ============ 9 · FINAL CTA ============ */}
-      <section className="bg-navy-950">
-        <div className="container-site py-20 text-center lg:py-28">
+      {/* CONTACT */}
+      <section id="contact" className="scroll-mt-20 bg-forest-950 text-white">
+        <div className="container-site grid gap-12 py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
           <Reveal>
-            <p className="kicker text-paper/40">Ready when you are</p>
-            <h2 className="font-display mx-auto mt-5 max-w-2xl text-balance text-4xl font-medium leading-[1.05] text-paper sm:text-5xl">
-              Tell us what you&apos;re sending.
-            </h2>
-            <p className="mx-auto mt-5 max-w-md text-paper/60">
-              Two minutes of details gets you a real answer on route, service and
-              price.
-            </p>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <ButtonLink href="/get-a-quote" variant="accent">Get a Quote</ButtonLink>
-              {wa && (
-                <ButtonLink href={wa} variant="ghost-light" external>
-                  WhatsApp us instead
-                </ButtonLink>
-              )}
-            </div>
+            <h2 className={h2}>Contact us for shipping.</h2>
+            <p className="mt-5 max-w-md text-lg text-white/80">Tell us what you want to send and where. We will give you a price.</p>
+            <ul className="mt-10 divide-y divide-white/15 border-y border-white/15">
+              {[
+                { icon: Phone, l: "Toronto office", v: site.phone, h: tel ?? "" },
+                { icon: MessageCircle, l: "WhatsApp", v: site.phone, h: wa ?? "" },
+                { icon: Phone, l: "Dhaka office", v: site.phoneBangladesh, h: `tel:${site.dialBangladesh}` },
+                { icon: Mail, l: "Email", v: site.email, h: `mailto:${site.email}` },
+              ].map((c) => (
+                <li key={c.l}>
+                  <a href={c.h} className="group flex items-center gap-5 py-5">
+                    <c.icon className="size-6 shrink-0 text-accent" aria-hidden />
+                    <span><span className="block text-sm text-white/70">{c.l}</span><span className="font-display block text-2xl font-extrabold group-hover:underline sm:text-3xl">{c.v}</span></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </Reveal>
+          <Reveal delay={0.1} className="text-forest-900"><ContactForm /></Reveal>
         </div>
       </section>
     </>

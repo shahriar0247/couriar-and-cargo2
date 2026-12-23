@@ -23,25 +23,41 @@ const env = (key: string, fallback = "") =>
   (typeof process !== "undefined" && process.env[key]) || fallback;
 
 export const site = {
-  name: env("NEXT_PUBLIC_COMPANY_NAME", "Corridor Cargo"),
-  legalName: env("NEXT_PUBLIC_COMPANY_LEGAL_NAME", "Corridor Cargo Ltd."),
+  name: env("NEXT_PUBLIC_COMPANY_NAME", "Balaka Express"),
+  legalName: env("NEXT_PUBLIC_COMPANY_LEGAL_NAME", "Balaka Express"),
   url: env("NEXT_PUBLIC_SITE_URL", "http://localhost:3000").replace(/\/$/, ""),
-  tagline: "Bangladesh ⇄ Canada shipping",
+  tagline: "Courier, Cargo, Tours & Travels",
 
-  // ── DEMO placeholders — replace with real details (or set env vars) ──
-  phone: env("NEXT_PUBLIC_PHONE", "+880 1700-000000"),
-  whatsapp: env("NEXT_PUBLIC_WHATSAPP", "8801700000000"),
-  email: env("NEXT_PUBLIC_EMAIL", "hello@corridorcargo.com"),
+  // Contact details as published on the Balaka Express Facebook page.
+  phone: env("NEXT_PUBLIC_PHONE", "416-474-1613"),
+  whatsapp: env("NEXT_PUBLIC_WHATSAPP", "14164741613"),
+  phoneBangladesh: "01975-166123",
+  dialBangladesh: "+8801975166123",
+  email: env("NEXT_PUBLIC_EMAIL", "info@balaka.ca"),
+
+  owner: {
+    /** Leave empty until confirmed: the page then shows "Owner" only. */
+    name: "",
+    phone: "437-425-2874",
+    dial: "+14374252874",
+    photo: "/images/owner.webp",
+  },
+
+  /** Last general cargo rate posted publicly (Toronto to Dhaka, CAD per kg). */
+  rate: "$17",
 
   offices: {
-    // City-level only — never show a street address you don't actually have.
-    bangladesh: env("NEXT_PUBLIC_OFFICE_BD", "Dhaka, Bangladesh"),
-    canada: env("NEXT_PUBLIC_OFFICE_CA", "Toronto, Canada"),
+    canada: env("NEXT_PUBLIC_OFFICE_CA", "60 Danforth Road\nScarborough, ON M1L 3W4"),
+    bangladesh: env(
+      "NEXT_PUBLIC_OFFICE_BD",
+      "GP KA 93/1 Kuril, Kazibari Jamme Masjid Road\nVatara, Dhaka 1229",
+    ),
   },
-  hours: env("NEXT_PUBLIC_HOURS", "Sat–Thu · 09:00–19:00 (BST)"),
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=60+Danforth+Road+Scarborough+ON",
+  hours: env("NEXT_PUBLIC_HOURS"),
 
   social: {
-    facebook: env("NEXT_PUBLIC_SOCIAL_FB"),
+    facebook: env("NEXT_PUBLIC_SOCIAL_FB", "https://www.facebook.com/p/Balaka-Express-61592206542164/"),
     instagram: env("NEXT_PUBLIC_SOCIAL_IG"),
     linkedin: env("NEXT_PUBLIC_SOCIAL_LI"),
   },
@@ -58,7 +74,7 @@ export const hasWhatsapp = site.whatsapp.length > 0;
 export const hasEmail = site.email.length > 0;
 
 export const telLink = () =>
-  site.phone ? `tel:${site.phone.replace(/[^\d+]/g, "")}` : null;
+  site.phone ? `tel:+1${site.phone.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "")}` : null;
 
 export const whatsappHref = (message?: string) => {
   if (!site.whatsapp) return null;
@@ -73,9 +89,9 @@ export const mailLink = (subject?: string) => {
 };
 
 export const navLinks = [
-  { href: "/shipping-routes", label: "Shipping Routes" },
+  { href: "/shipping-routes", label: "Routes" },
   { href: "/how-it-works", label: "How It Works" },
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About Us" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -84,21 +100,21 @@ export const serviceLinks = [
   {
     href: "/services/air-cargo",
     label: "Air Cargo",
-    blurb: "Time-sensitive freight",
+    blurb: "Toronto and Dhaka, by plane",
   },
   {
     href: "/services/sea-cargo",
     label: "Sea Cargo",
-    blurb: "Larger & heavier loads",
+    blurb: "Large and heavy cargo",
   },
   {
     href: "/services/parcel-courier",
-    label: "Parcel & Express",
-    blurb: "Parcels and documents",
+    label: "Parcels & Documents",
+    blurb: "Gifts, papers, electronics",
   },
   {
     href: "/urgent-shipping",
     label: "Urgent Shipping",
-    blurb: "Fast turnaround inquiries",
+    blurb: "Parcels with a deadline",
   },
 ] as const;

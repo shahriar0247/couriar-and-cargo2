@@ -11,7 +11,7 @@ import {
 import { buildMetadata, faqJsonLd } from "@/lib/seo";
 import { whatsappHref } from "@/config/site";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { ParcelIllustration } from "@/components/visual/illustrations";
+import Image from "next/image";
 import { SectionHeading } from "@/components/ui/section";
 import { Accordion } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
@@ -45,14 +45,12 @@ export default function ParcelCourier() {
           <Breadcrumbs items={[{ label: "Services" }, { label: "Parcel & Express" }]} />
           <div className="grid items-center gap-12 pb-16 pt-10 lg:grid-cols-2 lg:pb-24">
             <div>
-              <p className="kicker text-accent">Service 03 — Courier</p>
-              <h1 className="font-display mt-4 text-balance text-4xl font-medium leading-[1.04] text-navy-900 sm:text-5xl lg:text-6xl">
-                Send parcels and documents.
+              <p className="kicker text-accent">Parcel and courier</p>
+              <h1 className="font-display mt-4 text-balance text-4xl font-extrabold leading-[1.04] text-forest-900 sm:text-5xl lg:text-6xl">
+                We ship parcels and documents.
               </h1>
               <p className="mt-6 max-w-lg text-pretty leading-relaxed text-slate-ink sm:text-lg">
-                A document to Dhaka. A care package to Toronto. A gift that
-                matters. Courier service for the shipments people actually send —
-                handled by people, in both directions.
+                We send documents, gifts, clothes, electronics, books and personal parcels between Canada and Bangladesh. Bring it to our office or contact us for a price.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <ButtonLink href="/get-a-quote?service=parcel" variant="primary">
@@ -61,8 +59,8 @@ export default function ParcelCourier() {
                 {wa && <ButtonLink href={wa} variant="outline" external>WhatsApp us</ButtonLink>}
               </div>
             </div>
-            <Reveal className="border border-line bg-white p-8 lg:p-10">
-              <ParcelIllustration className="w-full" />
+            <Reveal className="speed-frame">
+              <Image src="/images/boxes-globe.webp" alt="Balaka Express boxes ready to ship" width={1003} height={276} preload sizes="(min-width: 1024px) 45vw, 100vw" className="h-full w-full object-cover aspect-[16/10]" />
             </Reveal>
           </div>
         </div>
@@ -71,20 +69,19 @@ export default function ParcelCourier() {
       {/* What people send — human grid */}
       <section className="container-site py-20 lg:py-28">
         <SectionHeading
-          index="01"
-          kicker="Everyday shipments"
-          title="The things people actually send."
+          kicker="What we ship"
+          title="We ship all of these."
         />
         <RevealGroup className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: FileText, title: "Documents", body: "Certificates, contracts, academic papers, legal documents — the papers that can't wait or can't be lost." },
-            { icon: Gift, title: "Personal parcels", body: "Gifts, clothing, sweets, the small things that carry meaning between families across two countries." },
-            { icon: Package, title: "Smaller shipments", body: "Items too big for regular post but too small for freight — the in-between cargo courier was made for." },
-            { icon: Timer, title: "Time-sensitive items", body: "Documents with deadlines, items needed soon — where courier speed makes the difference." },
+            { icon: FileText, title: "Documents", body: "Certificates, passports, contracts, academic papers and legal documents." },
+            { icon: Gift, title: "Personal parcels", body: "Gifts, clothes, watches, cosmetics, bags and wedding items." },
+            { icon: Package, title: "Smaller shipments", body: "Electronics, mobiles, books and commercial samples." },
+            { icon: Timer, title: "Time-sensitive items", body: "Urgent documents and parcels with a fixed deadline." },
           ].map((c) => (
             <RevealItem key={c.title} className="bg-paper p-7">
               <c.icon className="size-6 text-accent" aria-hidden />
-              <h3 className="mt-5 text-base font-semibold text-navy-900">{c.title}</h3>
+              <h3 className="mt-5 text-base font-semibold text-forest-900">{c.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-ink">{c.body}</p>
             </RevealItem>
           ))}
@@ -96,10 +93,9 @@ export default function ParcelCourier() {
         <div className="container-site grid gap-12 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:py-28">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
-              index="02"
-              kicker="Packing right"
-              title="Pack it like it's crossing an ocean. It is."
-              intro="Good packing is the cheapest insurance there is. These basics protect most shipments — and we'll give specific guidance for yours when you book."
+              kicker="How to pack"
+              title="How to pack your parcel."
+              intro="Follow these six steps. If you are not sure how to pack an item, ask us before you bring it in."
             />
           </div>
           <ol className="space-y-px border border-line bg-line">
@@ -114,7 +110,7 @@ export default function ParcelCourier() {
               <li key={t} className="flex gap-5 bg-white p-6">
                 <span className="font-mono text-xs tracking-widest text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <div>
-                  <p className="text-sm font-semibold text-navy-900">{t}</p>
+                  <p className="text-sm font-semibold text-forest-900">{t}</p>
                   <p className="mt-1 text-sm leading-relaxed text-slate-ink">{b}</p>
                 </div>
               </li>
@@ -125,15 +121,13 @@ export default function ParcelCourier() {
 
       {/* Speed & availability */}
       <section className="container-site grid items-center gap-12 py-20 lg:grid-cols-2 lg:py-28">
-        <Reveal className="bg-navy-950 p-8 lg:p-12">
+        <Reveal className="bg-forest-950 p-8 lg:p-12">
           <ShieldCheck className="size-8 text-accent" aria-hidden />
-          <h2 className="font-display mt-6 text-3xl font-medium text-paper">
-            Honest about speed.
+          <h2 className="font-display mt-6 text-3xl font-extrabold text-paper">
+            How long it takes.
           </h2>
           <p className="mt-4 leading-relaxed text-paper/65">
-            Courier is the fastest way to move a small shipment — but real transit
-            depends on the route, schedules and customs. We confirm a realistic
-            window for your specific shipment instead of printing a promise.
+            Delivery time depends on the next shipment date, the route and customs. We tell you the expected timing before you pay.
           </p>
           <p className="mt-4 leading-relaxed text-paper/65">
             Need it urgently?{" "}
@@ -144,10 +138,9 @@ export default function ParcelCourier() {
         </Reveal>
         <div>
           <SectionHeading
-            index="03"
             kicker="Both directions"
             title="Toronto to Dhaka. Dhaka to Toronto."
-            intro="The same courier service runs in reverse — send to family in Bangladesh, or receive from Bangladesh in Canada. Just tell us which way it's going."
+            intro="We ship parcels both ways. Tell us which city it is going from and which city it is going to."
           />
           <ButtonLink href="/shipping-routes" variant="outline" className="mt-8">
             See the routes <ArrowRight className="size-4" aria-hidden />
@@ -159,13 +152,12 @@ export default function ParcelCourier() {
       <section className="border-t border-line bg-paper-warm/60">
         <div className="container-site grid gap-12 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:py-28">
           <div>
-            <SectionHeading index="04" kicker="Parcel FAQs" title="Small boxes, common questions." />
+            <SectionHeading kicker="Parcel FAQs" title="Parcel questions." />
             <div className="mt-8 flex items-start gap-4 border border-line bg-paper p-5">
               <Heart className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
               <p className="text-sm leading-relaxed text-slate-ink">
                 Sending a gift? Tell us what it is — some items have restrictions
-                or need extra care, and we&apos;d rather tell you before you pack
-                than after.
+                or need extra care. We will tell you before you pack.
               </p>
             </div>
           </div>
@@ -174,14 +166,14 @@ export default function ParcelCourier() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-navy-950">
+      <section className="bg-forest-950">
         <div className="container-site flex flex-wrap items-center justify-between gap-6 py-14">
           <div>
-            <h2 className="font-display text-2xl font-medium text-paper sm:text-3xl">
-              Got something to send?
+            <h2 className="font-display text-2xl font-extrabold text-paper sm:text-3xl">
+              Send your parcel with us.
             </h2>
             <p className="mt-2 text-paper/60">
-              Tell us what and where — we&apos;ll handle the rest.
+              Tell us what it is and where it is going.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

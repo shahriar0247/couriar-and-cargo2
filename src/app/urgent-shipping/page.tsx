@@ -19,21 +19,20 @@ export default function UrgentShipping() {
   return (
     <>
       {/* Hero — high-alert dark, immediate call/whatsapp */}
-      <section className="relative overflow-hidden bg-navy-950 pt-24 md:pt-32">
+      <section className="relative overflow-hidden bg-forest-950 pt-24 md:pt-32">
         <div className="bg-grid-light pointer-events-none absolute inset-0 opacity-40" aria-hidden />
         <div className="container-site relative grid gap-12 pb-16 lg:grid-cols-[1fr_1fr] lg:pb-24">
           <div>
             <Breadcrumbs items={[{ label: "Urgent Shipping" }]} light />
             <p className="kicker mt-8 flex items-center gap-2 text-accent">
-              <Zap className="size-3.5" aria-hidden /> Priority channel
+              <Zap className="size-3.5" aria-hidden /> Urgent shipping
             </p>
-            <h1 className="font-display mt-4 text-balance text-4xl font-medium leading-[1.04] text-paper sm:text-5xl lg:text-[3.75rem]">
-              Need to ship something urgently?
+            <h1 className="font-display mt-4 text-balance text-4xl font-extrabold leading-[1.04] text-paper sm:text-5xl lg:text-[3.75rem]">
+              We ship urgent parcels and documents.
             </h1>
             <p className="mt-6 max-w-lg text-pretty leading-relaxed text-paper/65 sm:text-lg">
               Tell us what you&apos;re sending, where it&apos;s going and when you
-              need it to arrive. Our team can help you discuss the available
-              shipping options.
+              need it to arrive. We will tell you the fastest option we have.
             </p>
 
             {/* Fastest contact */}
@@ -41,7 +40,7 @@ export default function UrgentShipping() {
               {tel && (
                 <a
                   href={tel}
-                  className="flex items-center justify-center gap-3 bg-accent px-6 py-5 text-sm font-semibold text-navy-950 transition-colors hover:bg-paper"
+                  className="flex items-center justify-center gap-3 bg-accent px-6 py-5 text-sm font-semibold text-white transition-colors hover:bg-paper hover:text-forest-950"
                 >
                   <Phone className="size-4" aria-hidden />
                   <span className="text-left">
@@ -84,7 +83,7 @@ export default function UrgentShipping() {
                 </li>
                 <li className="flex gap-3">
                   <Timer className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-                  We don&apos;t advertise fixed transit guarantees — every urgent case is different.
+                  We confirm the delivery timing with you before you send anything.
                 </li>
               </ul>
             </div>

@@ -53,7 +53,7 @@ export function ContactForm() {
     return (
       <div className="border border-line bg-white p-8 text-center">
         <CheckCircle2 className="mx-auto size-10 text-accent" aria-hidden />
-        <h2 className="font-display mt-4 text-2xl font-medium text-navy-900">Message received.</h2>
+        <h2 className="font-display mt-4 text-2xl font-extrabold text-forest-900">Message received.</h2>
         <p className="mx-auto mt-3 max-w-sm text-sm text-slate-ink">
           We&apos;ll get back to you shortly.
         </p>
@@ -64,7 +64,7 @@ export function ContactForm() {
     return (
       <div className="border border-line bg-white p-8 text-center">
         <MessageCircle className="mx-auto size-10 text-accent" aria-hidden />
-        <h2 className="font-display mt-4 text-2xl font-medium text-navy-900">Send it via WhatsApp.</h2>
+        <h2 className="font-display mt-4 text-2xl font-extrabold text-forest-900">Send it via WhatsApp.</h2>
         <p className="mx-auto mt-3 max-w-sm text-sm text-slate-ink">
           Your message is pre-filled and ready.
         </p>
@@ -105,7 +105,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="flex w-full items-center justify-center gap-2 bg-navy-900 px-6 py-4 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-navy-950 disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 bg-forest-900 px-6 py-4 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-white disabled:opacity-60"
       >
         {status === "sending" ? (
           <><Loader2 className="size-4 animate-spin" aria-hidden /> Sending…</>

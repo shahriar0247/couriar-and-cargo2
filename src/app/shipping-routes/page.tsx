@@ -18,8 +18,8 @@ const DIR = [
   {
     id: "bd-to-ca",
     heading: "Bangladesh → Canada",
-    kicker: "Outbound",
-    body: "From Dhaka and across Bangladesh to Canadian cities — parcels to family, documents for applications, commercial goods for the market.",
+    kicker: "Dhaka to Toronto",
+    body: "We ship parcels, documents, gifts and commercial goods from Bangladesh to Canada. Contact our Dhaka office to send.",
     origin: "Dhaka · DAC",
     dest: "Toronto · YYZ",
     questions: [
@@ -32,8 +32,8 @@ const DIR = [
   {
     id: "ca-to-bd",
     heading: "Canada → Bangladesh",
-    kicker: "Inbound",
-    body: "From Toronto, Vancouver, Montréal and beyond back to Bangladesh — gifts, documents, purchases and personal effects headed home.",
+    kicker: "Toronto to Dhaka",
+    body: "We ship gifts, electronics, documents and personal belongings from Canada to Bangladesh. Bring your box to our Scarborough office.",
     origin: "Toronto · YYZ",
     dest: "Dhaka · DAC",
     questions: [
@@ -57,18 +57,17 @@ export default function ShippingRoutes() {
   return (
     <>
       {/* Hero — map-led */}
-      <section className="bg-navy-950 pt-24 md:pt-32">
+      <section className="bg-forest-950 pt-24 md:pt-32">
         <div className="container-site pb-16 lg:pb-20">
           <Breadcrumbs items={[{ label: "Shipping Routes" }]} light />
           <div className="mt-10 grid items-end gap-10 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
-              <p className="kicker text-accent">The corridor</p>
-              <h1 className="font-display mt-4 text-balance text-4xl font-medium leading-[1.04] text-paper sm:text-5xl lg:text-6xl">
-                One route. Both directions.
+              <p className="kicker text-accent">Our routes</p>
+              <h1 className="font-display mt-4 text-balance text-4xl font-extrabold leading-[1.04] text-paper sm:text-5xl lg:text-6xl">
+                We ship both ways: Toronto to Dhaka, Dhaka to Toronto.
               </h1>
               <p className="mt-6 max-w-md text-pretty leading-relaxed text-paper/65 sm:text-lg">
-                Every service we offer runs on the Bangladesh–Canada corridor —
-                air for urgency, sea for volume, courier for the everyday.
+                We send parcels, documents and cargo from Canada to Bangladesh and from Bangladesh to Canada, by air and by sea.
               </p>
             </div>
             <Reveal>
@@ -87,26 +86,26 @@ export default function ShippingRoutes() {
                 <p className="kicker text-slate-ink">
                   <span className="text-accent">{String(i + 1).padStart(2, "0")}</span> {d.kicker}
                 </p>
-                <h2 className="font-display mt-4 text-3xl font-medium text-navy-900 sm:text-4xl lg:text-5xl">
+                <h2 className="font-display mt-4 text-3xl font-extrabold text-forest-900 sm:text-4xl lg:text-5xl">
                   {d.heading}
                 </h2>
                 <p className="mt-5 max-w-lg text-pretty leading-relaxed text-slate-ink">{d.body}</p>
 
                 {/* endpoints */}
                 <div className="mt-8 flex items-center gap-4 border border-line bg-white p-5">
-                  <span className="font-mono text-xs tracking-widest text-navy-900">{d.origin}</span>
-                  <span className="h-px flex-1 bg-navy-900/20 relative">
+                  <span className="font-mono text-xs tracking-widest text-forest-900">{d.origin}</span>
+                  <span className="h-px flex-1 bg-forest-900/20 relative">
                     <Plane className="absolute -top-2 left-1/2 size-4 -translate-x-1/2 text-accent" aria-hidden />
                   </span>
-                  <span className="font-mono text-xs tracking-widest text-navy-900">{d.dest}</span>
+                  <span className="font-mono text-xs tracking-widest text-forest-900">{d.dest}</span>
                 </div>
 
                 {/* modes */}
                 <div className="mt-4 grid grid-cols-3 gap-px border border-line bg-line">
                   {MODES.map((m) => (
                     <div key={m.name} className="bg-paper p-4 text-center">
-                      <m.icon className="mx-auto size-5 text-navy-900" aria-hidden />
-                      <p className="mt-2 text-sm font-semibold text-navy-900">{m.name}</p>
+                      <m.icon className="mx-auto size-5 text-forest-900" aria-hidden />
+                      <p className="mt-2 text-sm font-semibold text-forest-900">{m.name}</p>
                       <p className="mt-0.5 text-[0.6875rem] text-slate-ink">{m.note}</p>
                     </div>
                   ))}
@@ -118,7 +117,7 @@ export default function ShippingRoutes() {
                   <p className="kicker text-slate-ink">Questions we&apos;ll ask</p>
                   <ul className="mt-4 space-y-3">
                     {d.questions.map((q) => (
-                      <li key={q} className="flex items-start gap-3 border border-line bg-white p-4 text-sm text-navy-900">
+                      <li key={q} className="flex items-start gap-3 border border-line bg-white p-4 text-sm text-forest-900">
                         <ArrowRight className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                         {q}
                       </li>
@@ -138,18 +137,18 @@ export default function ShippingRoutes() {
       ))}
 
       {/* Customs note */}
-      <section className="bg-navy-900">
+      <section className="bg-forest-900">
         <div className="container-site grid gap-10 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:py-20">
           <SectionHeading
             kicker="Customs & documentation"
-            title="Both ends have paperwork. We help with yours."
+            title="We help you with the customs paperwork."
             light
           />
           <RevealGroup className="grid gap-3 sm:grid-cols-2">
             {[
               { icon: FileCheck, text: "Customs inspection is normal — international shipments are checked in both countries." },
-              { icon: FileCheck, text: "Duties and fees depend on the goods, their value and the destination's rules — never identical across shipments." },
-              { icon: FileCheck, text: "Accurate contents descriptions and values prevent most delays — honesty is the fastest paperwork." },
+              { icon: FileCheck, text: "Duties and fees depend on the goods, their value and the destination's rules ." },
+              { icon: FileCheck, text: "Accurate contents descriptions and values prevent most delays." },
               { icon: FileCheck, text: "We explain what typically applies to your shipment when we quote — before anything moves." },
             ].map((c, i) => (
               <RevealItem key={i} className="flex items-start gap-4 border border-white/10 bg-white/[0.03] p-5">

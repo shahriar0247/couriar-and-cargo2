@@ -28,12 +28,11 @@ export default function FaqPage() {
           <Breadcrumbs items={[{ label: "FAQ" }]} />
           <div className="mt-10 max-w-2xl">
             <p className="kicker text-accent">Help center</p>
-            <h1 className="font-display mt-4 text-balance text-4xl font-medium leading-[1.04] text-navy-900 sm:text-5xl">
-              Asked, answered.
+            <h1 className="font-display mt-4 text-balance text-4xl font-extrabold leading-[1.04] text-forest-900 sm:text-5xl">
+              Shipping questions, answered.
             </h1>
             <p className="mt-5 text-pretty leading-relaxed text-slate-ink sm:text-lg">
-              The questions people actually ask about shipping between Bangladesh
-              and Canada. Don&apos;t see yours? Ask us directly.
+              Prices, customs, packing and delivery between Bangladesh and Canada. If your question is not here, call or WhatsApp us.
             </p>
           </div>
         </div>
@@ -43,13 +42,13 @@ export default function FaqPage() {
         <FaqBrowser faqs={faqs} />
       </section>
 
-      <section className="bg-navy-950">
+      <section className="bg-forest-950">
         <div className="container-site flex flex-wrap items-center justify-between gap-6 py-14">
           <div>
-            <h2 className="font-display text-2xl font-medium text-paper sm:text-3xl">
-              Still wondering something?
+            <h2 className="font-display text-2xl font-extrabold text-paper sm:text-3xl">
+              Have another question?
             </h2>
-            <p className="mt-2 text-paper/60">Ask a person — WhatsApp is usually fastest.</p>
+            <p className="mt-2 text-paper/60">Call us or send a WhatsApp message.</p>
           </div>
           <div className="flex flex-wrap gap-3">
             {wa && <ButtonLink href={wa} variant="accent" external>Ask on WhatsApp</ButtonLink>}

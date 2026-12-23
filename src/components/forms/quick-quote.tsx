@@ -38,17 +38,17 @@ export function QuickQuote() {
   return (
     <form
       onSubmit={submit}
-      className="border border-white/15 bg-white/[0.04] p-5 backdrop-blur-sm sm:p-6"
+      className="grid items-center gap-4 lg:grid-cols-[auto_1fr_1.25fr_auto] lg:gap-5"
       aria-label="Quick quote"
     >
-      <p className="kicker text-paper/50">Start a quote</p>
+      <p className="font-display text-2xl font-extrabold leading-tight text-white">Get a price</p>
 
       {/* Direction toggle */}
-      <div className="mt-4 grid grid-cols-2 border border-white/15" role="radiogroup" aria-label="Shipping direction">
+      <div className="grid grid-cols-2 border border-white/15" role="radiogroup" aria-label="Shipping direction">
         {(
           [
-            { value: "bd-to-ca", label: "BD → Canada", sub: "from Bangladesh" },
-            { value: "ca-to-bd", label: "Canada → BD", sub: "to Bangladesh" },
+            { value: "bd-to-ca", label: "To Canada", sub: "from Bangladesh" },
+            { value: "ca-to-bd", label: "To Bangladesh", sub: "from Canada" },
           ] as const
         ).map((opt) => (
           <button
@@ -62,24 +62,24 @@ export function QuickQuote() {
               setDest(opt.value === "bd-to-ca" ? "Toronto" : "Dhaka");
             }}
             className={`px-3 py-3 text-left transition-colors duration-300 ${
-              direction === opt.value ? "bg-accent text-navy-950" : "text-paper/70 hover:bg-white/5"
+              direction === opt.value ? "bg-accent text-white" : "text-paper/70 hover:bg-white/5"
             }`}
           >
             <span className="block text-sm font-semibold">{opt.label}</span>
-            <span className={`block text-[0.6875rem] ${direction === opt.value ? "text-navy-950/70" : "text-paper/45"}`}>
+            <span className={`block text-[0.6875rem] ${direction === opt.value ? "text-white" : "text-paper/70"}`}>
               {opt.sub}
             </span>
           </button>
         ))}
       </div>
 
-      <div className="mt-4 flex items-stretch gap-2">
+      <div className="flex items-stretch gap-2">
         <label className="flex-1">
           <span className="sr-only">Origin city</span>
           <select
             value={origin}
             onChange={(e) => setOrigin(e.target.value)}
-            className="w-full border border-white/15 bg-transparent px-3 py-3 text-sm text-paper focus:border-accent [&>option]:text-navy-900"
+            className="w-full border border-white/15 bg-transparent px-3 py-3 text-sm text-paper focus:border-accent [&>option]:text-forest-900"
           >
             {originCities.map((c) => (
               <option key={c}>{c}</option>
@@ -99,7 +99,7 @@ export function QuickQuote() {
           <select
             value={dest}
             onChange={(e) => setDest(e.target.value)}
-            className="w-full border border-white/15 bg-transparent px-3 py-3 text-sm text-paper focus:border-accent [&>option]:text-navy-900"
+            className="w-full border border-white/15 bg-transparent px-3 py-3 text-sm text-paper focus:border-accent [&>option]:text-forest-900"
           >
             {destCities.map((c) => (
               <option key={c}>{c}</option>
@@ -110,14 +110,11 @@ export function QuickQuote() {
 
       <button
         type="submit"
-        className="mt-4 flex w-full items-center justify-center gap-2 bg-paper px-5 py-3.5 text-sm font-semibold text-navy-900 transition-colors hover:bg-accent hover:text-navy-950"
+        className="flex w-full items-center justify-center gap-2 whitespace-nowrap bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-forest-900"
       >
-        Continue to quote
+        Get my price
         <ArrowRight className="size-4" aria-hidden />
       </button>
-      <p className="mt-3 text-center text-[0.6875rem] text-paper/40">
-        Free, no obligation — we reply on WhatsApp, phone or email.
-      </p>
     </form>
   );
 }

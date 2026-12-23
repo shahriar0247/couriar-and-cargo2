@@ -65,7 +65,7 @@ export function UrgentForm() {
     return (
       <div className="border border-white/15 bg-white/[0.04] p-8 text-center">
         <CheckCircle2 className="mx-auto size-10 text-accent" aria-hidden />
-        <h2 className="font-display mt-4 text-2xl font-medium text-paper">Urgent inquiry received.</h2>
+        <h2 className="font-display mt-4 text-2xl font-extrabold text-paper">Urgent inquiry received.</h2>
         <p className="mx-auto mt-3 max-w-sm text-sm text-paper/60">
           We treat urgent inquiries with priority. Expect a reply shortly — or
           call us right now if it truly can&apos;t wait.
@@ -77,7 +77,7 @@ export function UrgentForm() {
     return (
       <div className="border border-white/15 bg-white/[0.04] p-8 text-center">
         <MessageCircle className="mx-auto size-10 text-accent" aria-hidden />
-        <h2 className="font-display mt-4 text-2xl font-medium text-paper">Send it via WhatsApp.</h2>
+        <h2 className="font-display mt-4 text-2xl font-extrabold text-paper">Send it via WhatsApp.</h2>
         <p className="mx-auto mt-3 max-w-sm text-sm text-paper/60">
           Your urgent inquiry is pre-filled — tap below and press send.
         </p>
@@ -106,7 +106,7 @@ export function UrgentForm() {
         ).map((d) => (
           <label key={d.value} className="cursor-pointer">
             <input type="radio" value={d.value} {...register("direction")} className="peer sr-only" />
-            <span className="block p-3.5 text-center text-sm font-semibold text-paper/70 transition-colors peer-checked:bg-accent peer-checked:text-navy-950">
+            <span className="block p-3.5 text-center text-sm font-semibold text-paper/70 transition-colors peer-checked:bg-accent peer-checked:text-white">
               {d.label}
             </span>
           </label>
@@ -121,7 +121,7 @@ export function UrgentForm() {
           <input className={inputClass} {...register("destinationCity")} placeholder="e.g. Dhaka" />
         </Field>
         <Field label="Shipment type" error={errors.shipmentType} required>
-          <select className={`${selectClass} [&>option]:text-navy-900`} {...register("shipmentType")}>
+          <select className={`${selectClass} [&>option]:text-forest-900`} {...register("shipmentType")}>
             <option value="documents">Documents</option>
             <option value="parcel">Parcel</option>
             <option value="cargo">Cargo</option>
@@ -164,7 +164,7 @@ export function UrgentForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="flex w-full items-center justify-center gap-2 bg-accent px-6 py-4 text-sm font-semibold text-navy-950 transition-colors hover:bg-paper disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 bg-accent px-6 py-4 text-sm font-semibold text-white transition-colors hover:bg-paper disabled:opacity-60"
       >
         {status === "sending" ? (
           <><Loader2 className="size-4 animate-spin" aria-hidden /> Sending…</>

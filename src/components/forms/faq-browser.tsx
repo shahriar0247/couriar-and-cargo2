@@ -37,7 +37,7 @@ export function FaqBrowser({ faqs }: { faqs: FaqItem[] }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search questions — e.g. customs, weight, urgent"
           aria-label="Search frequently asked questions"
-          className="w-full border border-line bg-white py-4 pl-11 pr-4 text-sm text-navy-900 placeholder:text-slate-ink/50 focus:border-navy-900"
+          className="w-full border border-line bg-white py-4 pl-11 pr-4 text-sm text-forest-900 placeholder:text-slate-ink/50 focus:border-forest-900"
         />
       </div>
 
@@ -51,8 +51,8 @@ export function FaqBrowser({ faqs }: { faqs: FaqItem[] }) {
             onClick={() => setCategory(c)}
             className={`border px-4 py-2 font-mono text-[0.625rem] uppercase tracking-[0.15em] transition-colors ${
               category === c
-                ? "border-navy-900 bg-navy-900 text-paper"
-                : "border-line bg-white text-slate-ink hover:border-navy-900 hover:text-navy-900"
+                ? "border-forest-900 bg-forest-900 text-paper"
+                : "border-line bg-white text-slate-ink hover:border-forest-900 hover:text-forest-900"
             }`}
           >
             {c}

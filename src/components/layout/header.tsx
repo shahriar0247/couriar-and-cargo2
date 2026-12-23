@@ -59,9 +59,9 @@ export function Header() {
     pathname === href || (href !== "/" && pathname.startsWith(href));
 
   // Pages whose top section is dark navy → header uses light text until scrolled
-  const darkTop = ["/", "/services/air-cargo", "/services/sea-cargo", "/urgent-shipping", "/shipping-routes"].includes(pathname);
+  const darkTop = ["/services/air-cargo", "/services/sea-cargo", "/urgent-shipping", "/shipping-routes"].includes(pathname);
   const dark = darkTop && !scrolled && !mobileOpen;
-  const linkColor = dark ? "text-paper" : "text-navy-900";
+  const linkColor = dark ? "text-paper" : "text-forest-900";
 
   return (
     <header
@@ -71,7 +71,7 @@ export function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="container-site flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
+      <div className="container-site flex h-18 items-center justify-between gap-4 md:h-20">
         <Link href="/" aria-label={`${site.name} — home`} className="shrink-0">
           <Logo light={dark} />
         </Link>
@@ -113,7 +113,7 @@ export function Header() {
                       }`}
                     >
                       <span>
-                        <span className="block text-sm font-semibold text-navy-900">{s.label}</span>
+                        <span className="block text-sm font-semibold text-forest-900">{s.label}</span>
                         <span className="block text-xs text-slate-ink">{s.blurb}</span>
                       </span>
                       <span
@@ -157,8 +157,8 @@ export function Header() {
             href="/get-a-quote"
             className={`px-5 py-2.5 text-[0.8125rem] font-semibold tracking-wide transition-colors ${
               dark
-                ? "bg-paper text-navy-900 hover:bg-accent hover:text-navy-950"
-                : "bg-navy-900 text-paper hover:bg-accent hover:text-navy-950"
+                ? "bg-paper text-forest-900 hover:bg-accent hover:text-white"
+                : "bg-forest-900 text-paper hover:bg-accent hover:text-white"
             }`}
           >
             Get a Quote
@@ -170,7 +170,7 @@ export function Header() {
           <Link
             href="/get-a-quote"
             className={`px-4 py-2 text-xs font-semibold transition-colors ${
-              dark ? "bg-paper text-navy-900" : "bg-navy-900 text-paper"
+              dark ? "bg-paper text-forest-900" : "bg-forest-900 text-paper"
             }`}
           >
             Get a Quote
@@ -208,7 +208,7 @@ export function Header() {
                     className="flex items-center justify-between py-4"
                   >
                     <span>
-                      <span className="block font-display text-lg text-navy-900">{s.label}</span>
+                      <span className="block font-display text-lg text-forest-900">{s.label}</span>
                       <span className="block text-xs text-slate-ink">{s.blurb}</span>
                     </span>
                     <span aria-hidden className="font-mono text-accent">→</span>
@@ -222,7 +222,7 @@ export function Header() {
                   <Link
                     key={l.href}
                     href={l.href}
-                    className="border-b border-line py-3.5 text-sm font-medium text-navy-900"
+                    className="border-b border-line py-3.5 text-sm font-medium text-forest-900"
                   >
                     {l.label}
                   </Link>
@@ -232,7 +232,7 @@ export function Header() {
               {hasPhone && tel && (
                 <a
                   href={tel}
-                  className="mt-8 flex items-center justify-center gap-2 border border-navy-900 py-3.5 text-sm font-semibold text-navy-900"
+                  className="mt-8 flex items-center justify-center gap-2 border border-forest-900 py-3.5 text-sm font-semibold text-forest-900"
                 >
                   <Phone className="size-4" aria-hidden />
                   Call {site.phone}

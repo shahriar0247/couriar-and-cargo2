@@ -33,19 +33,19 @@ export const faqs: FaqItem[] = [
     category: "General",
     question: "Do you ship both ways between Bangladesh and Canada?",
     answer:
-      "Yes. We handle inquiries in both directions — Bangladesh to Canada and Canada to Bangladesh — by air, sea and courier services.",
+      "Yes. We ship from Canada to Bangladesh and from Bangladesh to Canada, by air, by sea and by courier.",
   },
   {
     category: "General",
     question: "Which cities do you ship from and to?",
     answer:
-      "We regularly discuss shipments involving major cities such as Dhaka, Chattogram, Toronto, Vancouver and Montréal, among others. Tell us your origin and destination in a quote request and we will confirm what options are available for your route.",
+      "Our offices are in Scarborough (Toronto) and Dhaka. Tell us your pickup and delivery cities and we will confirm if we can ship there.",
   },
   {
     category: "General",
     question: "How long does shipping take?",
     answer:
-      "Transit time depends on the service, route, carrier schedules and customs processing. Air and courier services are generally faster than sea freight. Once we know your shipment details, we can discuss realistic timing for your route — we don't quote fixed transit guarantees without confirming the specific shipment.",
+      "Transit time depends on the service, route, carrier schedules and customs processing. Air and courier services are generally faster than sea freight. Tell us what you are sending and we will give you the next shipment date and expected timing.",
   },
   // Air
   {
@@ -91,20 +91,20 @@ export const faqs: FaqItem[] = [
     category: "Urgent",
     question: "I need something shipped urgently — what should I do?",
     answer:
-      "Contact us by phone or WhatsApp straight away, or use the urgent shipping form. Tell us the shipment, the route and your deadline — we'll discuss the fastest workable options. We never promise delivery dates we can't stand behind.",
+      "Contact us by phone or WhatsApp straight away, or use the urgent shipping form. Tell us the shipment, the route and your deadline — we will tell you the fastest option.",
   },
   {
     category: "Urgent",
     question: "Is same-day or next-day delivery available?",
     answer:
-      "It depends on the route, shipment, carrier schedules and cut-off times. Urgent options are often possible, but we confirm specifics only after reviewing your shipment — never as a blanket guarantee.",
+      "It depends on the route, shipment, carrier schedules and cut-off times. Contact us and we will tell you what is possible for your shipment.",
   },
   // Pricing
   {
     category: "Pricing",
     question: "How much does shipping cost?",
     answer:
-      "Pricing depends on the route, service, weight, dimensions and the nature of the goods — plus any applicable duties or fees. That's why we quote per shipment rather than publishing flat rates. Request a quote with your details for an accurate figure.",
+      "We charge per kilogram for general cargo from Toronto to Dhaka. Our last posted general cargo rate was $17 per kg. Call or WhatsApp us for today's rate. The price can change with the item, the size and any duties.",
   },
   {
     category: "Pricing",
@@ -143,12 +143,24 @@ export const faqs: FaqItem[] = [
     category: "Contact",
     question: "How do I get updates on my shipment?",
     answer:
-      "Once your shipment is confirmed, we agree on how updates reach you — typically WhatsApp, phone or email. We don't operate a public tracking portal; communication stays personal and direct.",
+      "Once your shipment is confirmed, we agree on how updates reach you — typically WhatsApp, phone or email. You can also call either office.",
   },
   {
     category: "Contact",
     question: "What's the fastest way to reach you?",
     answer:
       "WhatsApp or a phone call is usually fastest. For detailed quote requests, the quote form collects everything we need in one pass and we reply on your preferred channel.",
+  },
+  {
+    category: "General",
+    question: "Do you ship to other countries?",
+    answer:
+      "Yes. From Toronto we also ship to India, Pakistan, Nepal, Sri Lanka, the Philippines, Vietnam, Saudi Arabia, the UAE, Qatar, Ethiopia, Eritrea and Uganda. These are airport-to-airport or terminal pickup.",
+  },
+  {
+    category: "Contact",
+    question: "Where are your offices?",
+    answer:
+      "Canada: 60 Danforth Road, Scarborough, ON M1L 3W4. Bangladesh: GP KA 93/1 Kuril, Kazibari Jamme Masjid Road, Vatara, Dhaka 1229.",
   },
 ];

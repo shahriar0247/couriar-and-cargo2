@@ -24,8 +24,8 @@ export const steps = [
   {
     n: "02",
     title: "Discuss and confirm",
-    body: "We come back with real options — service, arrangement and price. You ask questions; we answer them plainly. Then we agree the details together.",
-    note: "You get: options, honest answers, a quote",
+    body: "We reply with the service, the price and the next shipment date. You ask anything you need to. Then we confirm the booking.",
+    note: "You get: a price and a shipment date",
   },
   {
     n: "03",
@@ -42,7 +42,7 @@ export const steps = [
   {
     n: "05",
     title: "Ship to destination",
-    body: "Your cargo travels the corridor by air or sea toward the destination country. Timelines depend on service, schedules and customs.",
+    body: "We ship your cargo by air or by sea. Timelines depend on service, schedules and customs.",
     note: "In transit: Bangladesh ⇄ Canada",
   },
   {
@@ -63,12 +63,11 @@ export default function HowItWorks() {
           <Breadcrumbs items={[{ label: "How It Works" }]} />
           <div className="mt-10 max-w-2xl">
             <p className="kicker text-accent">The process</p>
-            <h1 className="font-display mt-4 text-balance text-4xl font-medium leading-[1.04] text-navy-900 sm:text-5xl lg:text-6xl">
-              Six steps. Zero mystery.
+            <h1 className="font-display mt-4 text-balance text-4xl font-extrabold leading-[1.04] text-forest-900 sm:text-5xl lg:text-6xl">
+              How we ship your parcel.
             </h1>
             <p className="mt-6 text-pretty leading-relaxed text-slate-ink sm:text-lg">
-              International shipping sounds complicated because most companies
-              explain it badly. Here&apos;s the whole thing, honestly.
+              You send us the details. We give you a price. You hand us the box. We ship it. Here is every step.
             </p>
           </div>
         </div>
@@ -85,40 +84,35 @@ export default function HowItWorks() {
             <FileWarning className="size-7 text-accent" aria-hidden />
             <SectionHeading
               kicker="About customs"
-              title="The part everyone worries about."
+              title="How customs works."
               className="mt-5"
             />
           </div>
           <div className="space-y-4 text-[0.9375rem] leading-relaxed text-slate-ink">
             <p>
-              Every international shipment passes customs in both countries. That&apos;s
-              normal — and it&apos;s why accurate descriptions and honest values matter
-              more than anything else you do.
+              Every international shipment passes customs in both countries. We need the correct contents and value for every box.
             </p>
             <p>
               Duties, taxes and fees may apply depending on the goods, their value
-              and the destination&apos;s rules. These aren&apos;t identical for every
-              shipment, which is why we discuss them case by case rather than
-              printing a generic chart.
+              and the destination&apos;s rules. We tell you what applies to your shipment before you send it.
             </p>
             <p>
               Some items are restricted or prohibited entirely — dangerous goods,
               perishables, currency, and anything either country doesn&apos;t allow.
-              Tell us what you&apos;re sending upfront and we&apos;ll tell you honestly
-              whether it can go.
+              Tell us what you&apos;re sending upfront and we&apos;ll tell you whether we can ship it.
             </p>
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="bg-navy-950">
+      <section className="bg-forest-950">
         <div className="container-site flex flex-wrap items-center justify-between gap-6 py-14">
           <Reveal>
-            <h2 className="font-display text-2xl font-medium text-paper sm:text-3xl">
-              Step one takes two minutes.
+            <h2 className="font-display text-2xl font-extrabold text-paper sm:text-3xl">
+              Ready to ship?
             </h2>
-            <p className="mt-2 text-paper/60">Start the quote — we&apos;ll handle steps two through six together.</p>
+            <p className="mt-2 text-paper/60">Fill in the quote form or message us on WhatsApp.</p>
           </Reveal>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href="/get-a-quote" variant="accent">

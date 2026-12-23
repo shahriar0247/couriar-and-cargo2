@@ -18,7 +18,7 @@ export function WhatsappFab() {
       <span className="sr-only">Chat on WhatsApp</span>
       <span
         aria-hidden
-        className="pointer-events-none absolute right-full mr-3 whitespace-nowrap bg-navy-950 px-3 py-1.5 font-mono text-[0.625rem] tracking-widest text-paper opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute right-full mr-3 whitespace-nowrap bg-forest-950 px-3 py-1.5 font-mono text-[0.625rem] tracking-widest text-paper opacity-0 transition-opacity duration-300 group-hover:opacity-100"
       >
         FASTEST REPLY
       </span>

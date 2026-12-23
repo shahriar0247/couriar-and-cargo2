@@ -36,7 +36,7 @@ export function ProcessTimeline({ steps }: { steps: TimelineStep[] }) {
                   {s.n}
                 </span>
                 <div className={`border border-line bg-white p-6 ${left ? "sm:text-right" : ""}`}>
-                  <h3 className="font-display text-xl font-medium text-navy-900">{s.title}</h3>
+                  <h3 className="font-display text-xl font-extrabold text-forest-900">{s.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-ink">{s.body}</p>
                   <p className="mt-4 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-accent">
                     {s.note}

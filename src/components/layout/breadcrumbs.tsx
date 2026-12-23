@@ -24,7 +24,7 @@ export function Breadcrumbs({ items, light = false }: { items: Crumb[]; light?: 
                 {c.label}
               </Link>
             ) : (
-              <span aria-current="page" className={light ? "text-paper/80" : "text-navy-900"}>
+              <span aria-current="page" className={light ? "text-paper/80" : "text-forest-900"}>
                 {c.label}
               </span>
             )}
