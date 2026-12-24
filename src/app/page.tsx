@@ -7,6 +7,9 @@ import { RouteMap } from "@/components/visual/route-map";
 import { ItemArt, type ItemArtName } from "@/components/visual/item-art";
 import { QuickQuote } from "@/components/forms/quick-quote";
 import { ContactForm } from "@/components/forms/contact-form";
+import { FlyerCarousel } from "@/components/visual/flyer-carousel";
+import { offers } from "@/lib/data/flyers";
+import { HelpArt } from "@/components/visual/help-art";
 import { OwnerCard } from "@/components/visual/owner-card";
 import { Accordion } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
@@ -94,7 +97,7 @@ export default function Home() {
 
       {/* HERO */}
       <section className="overflow-hidden bg-white pt-18 md:pt-20">
-        <div className="container-site grid items-center gap-10 pb-12 pt-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6 lg:pb-16 lg:pt-14">
+        <div className="container-site grid items-center gap-10 pb-12 pt-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-6 lg:pb-16 lg:pt-20">
           <div className="relative z-10">
             <h1 className="font-display text-[2.6rem] font-extrabold leading-[0.98] text-forest-800 sm:text-6xl xl:text-[4.9rem]">
               Shipping Between Bangladesh &amp;&nbsp;Canada. <span className="text-accent">Made&nbsp;Simple.</span>
@@ -213,7 +216,7 @@ export default function Home() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <Reveal>
               <h2 className={`${h2} text-forest-900`}>We help you with every step.</h2>
-              <Image src="/images/family.webp" alt="A family opening a parcel together" width={430} height={250} sizes="(min-width: 1024px) 40vw, 100vw" className="mt-8 aspect-[43/25] w-full object-cover" />
+              <HelpArt className="mt-8 w-full" />
             </Reveal>
           </div>
           <RevealGroup className="divide-y-2 divide-line border-y-2 border-line">
@@ -243,6 +246,24 @@ export default function Home() {
               {tel && <ButtonLink href={tel} variant="ghost-light"><Phone className="size-4" aria-hidden /> {site.phone}</ButtonLink>}
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* OFFERS + FLYERS */}
+      <section id="offers" className="scroll-mt-20 overflow-hidden bg-white">
+        <div className="container-site py-20 lg:py-28">
+          <Reveal><h2 className={`${h2} max-w-3xl text-forest-900`}>Our offers and flyers.</h2></Reveal>
+          <RevealGroup className="mt-10 grid border-l-2 border-t-2 border-line sm:grid-cols-2 lg:grid-cols-4">
+            {offers.map((o) => (
+              <RevealItem key={o.title} className="border-b-2 border-r-2 border-line p-6">
+                <p className="font-display text-3xl font-extrabold text-accent">{o.value}</p>
+                <h3 className="mt-3 text-lg font-bold text-forest-900">{o.title}</h3>
+                <p className="mt-1.5 leading-relaxed text-slate-ink">{o.body}</p>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+          <p className="mt-4 text-slate-ink">These are our last posted offers. Call us to confirm the price before you ship.</p>
+          <Reveal className="mt-14"><FlyerCarousel /></Reveal>
         </div>
       </section>
 

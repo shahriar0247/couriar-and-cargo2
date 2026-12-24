@@ -72,8 +72,14 @@ export function Header() {
       }`}
     >
       <div className="container-site flex h-18 items-center justify-between gap-4 md:h-20">
-        <Link href="/" aria-label={`${site.name} — home`} className="shrink-0">
-          <Logo light={dark} />
+        <Link href="/" aria-label={`${site.name} — home`} className="mt-1 shrink-0 self-start">
+          {/* Taller than the bar on purpose: it hangs below at the top of the page and fits inside once scrolled. */}
+          <Logo
+            light={dark}
+            className={`-mb-10 transition-[height] duration-300 ${
+              scrolled || mobileOpen ? "h-16 md:h-18" : "h-18 min-[375px]:h-20 md:h-26"
+            }`}
+          />
         </Link>
 
         {/* Desktop nav */}
